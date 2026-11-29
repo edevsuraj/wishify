@@ -30,7 +30,9 @@ export default function Footer() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cocoa">
               Beautiful, personal wishes that live in one link. No accounts, no app, no fuss.
             </p>
-            <p className="script-note mt-5">a little happiness, beautifully delivered.</p>
+            <p className="mt-5 font-sans text-sm font-medium tracking-[0.01em] text-coral-deep">
+              a little happiness, beautifully delivered.
+            </p>
           </div>
 
           <div>

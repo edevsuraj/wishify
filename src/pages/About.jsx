@@ -69,9 +69,10 @@ export default function About() {
         title={
           <>
             A tiny website with one job:
-            <span className="block font-display italic text-coral-deep">make someone feel seen.</span>
+            <span className="block font-sans font-semibold text-coral-deep">make someone feel seen.</span>
           </>
         }
+        titleClassName="font-sans text-[1.95rem] font-semibold leading-[1.12] tracking-[-0.035em] sm:text-[2.6rem]"
         lead="Wishify began with a small frustration: sending a heartfelt message through a chat app, where it gets buried between memes and delivery updates. We wanted a way to make a greeting feel like a moment again."
       >
         <div className="flex flex-wrap gap-3">
@@ -85,7 +86,7 @@ export default function About() {
       <section className="container-page py-14 sm:py-20">
         <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div className="space-y-5 text-[0.98rem] leading-[1.85] text-cocoa">
-            <p className="text-xl font-display leading-relaxed text-ink">
+            <p className="text-[1.05rem] font-medium leading-relaxed tracking-[-0.01em] text-ink">
               We think the internet is at its best when it is helping people be kind to each other.
             </p>
             <p>
@@ -139,7 +140,7 @@ export default function About() {
               <span className="h-px w-6 bg-coral/50" />
               What we care about
             </p>
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">
+            <h2 className="mt-4 font-sans text-[1.55rem] font-semibold tracking-[-0.035em] text-ink sm:text-[2rem]">
               Four small principles
             </h2>
           </div>
@@ -151,7 +152,9 @@ export default function About() {
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-cream text-coral ring-1 ring-ink/[0.04]">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <h3 className="mt-4 text-[1.05rem] font-semibold text-ink">{value.title}</h3>
+                  <h3 className="mt-4 font-sans text-base font-semibold leading-snug tracking-[-0.02em] text-ink">
+                    {value.title}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-cocoa">{value.body}</p>
                 </div>
               )
@@ -166,7 +169,7 @@ export default function About() {
             <span className="h-px w-6 bg-coral/50" />
             Questions, answered
           </p>
-          <h2 className="mt-4 text-center text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl">
+          <h2 className="mt-4 text-center font-sans text-[1.55rem] font-semibold tracking-[-0.035em] text-ink sm:text-[2rem]">
             Frequently asked things
           </h2>
 
@@ -195,7 +198,7 @@ export default function About() {
             <Heart className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
             Support &amp; more
           </div>
-          <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <h2 className="mt-3 font-sans text-[1.35rem] font-semibold tracking-[-0.03em] text-ink sm:text-[1.6rem]">
             Like what you see?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-cocoa">
@@ -281,7 +284,7 @@ export default function About() {
         <div className="relative overflow-hidden rounded-[2rem] border border-ink/[0.07] bg-[#F6F0E5] px-6 py-12 text-center sm:px-10 sm:py-16">
           <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-coral/15 blur-3xl" />
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 h-64 w-64 rounded-full bg-gold/10 blur-3xl" />
-          <h2 className="relative font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h2 className="relative font-sans text-[1.55rem] font-semibold tracking-[-0.035em] text-ink sm:text-[2rem]">
             Say the thing you’ve been meaning to say.
           </h2>
           <p className="relative mx-auto mt-4 max-w-lg text-sm leading-relaxed text-cocoa">

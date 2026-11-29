@@ -95,11 +95,11 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.06 }}
-                className="mt-6 font-elegant text-[2.25rem] font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-[3rem] lg:text-[3.5rem]"
+                className="mt-6 font-sans text-[2rem] font-medium leading-[1.12] tracking-[-0.035em] text-ink sm:text-[2.65rem] lg:text-[3.15rem]"
               >
                 Make Someone’s Day
                 <span className="relative mt-1 block">
-                  <GradientText className="font-fancy font-semibold tracking-normal" speed={9}>
+                  <GradientText className="font-sans text-[0.88em] font-medium leading-none tracking-[-0.035em]" speed={9}>
                     Extra Special
                   </GradientText>{' '}
                   <HeartMark />
@@ -166,6 +166,8 @@ export default function Hero() {
                           <img
                             src={occasion.image}
                             alt=""
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                           />
                         </span>

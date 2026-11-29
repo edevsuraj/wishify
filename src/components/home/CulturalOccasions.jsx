@@ -25,7 +25,9 @@ export default function CulturalOccasions() {
               <span className="h-px w-6 bg-coral/50" />
               Faith, culture &amp; celebration
             </p>
-            <h2 className="section-title mt-4 max-w-xl">Religious &amp; Cultural Wishes</h2>
+            <h2 className="section-title mt-4 max-w-xl text-[1.65rem] sm:text-[2.15rem]">
+              Religious &amp; Cultural Wishes
+            </h2>
             <p className="section-lead max-w-xl">
               Diwali diyas, Eid lanterns, Christmas lights, Vaisakhi harvests and more. Every
               tradition is presented with care — choose the occasion that belongs to you, write in
@@ -78,7 +80,9 @@ export default function CulturalOccasions() {
                     </span>
                     <span className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
                     <span className="absolute inset-x-0 bottom-0 p-3.5">
-                      <span className="block font-display text-sm font-semibold text-white">{occasion.label}</span>
+                      <span className="block font-sans text-[0.86rem] font-semibold text-white">
+                        {occasion.label}
+                      </span>
                       <span className="mt-0.5 block text-[0.6rem] text-white/70">{occasion.tagline}</span>
                     </span>
                   </Link>
@@ -118,7 +122,7 @@ export default function CulturalOccasions() {
 
           <div className="mt-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h3 className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+              <h3 className="font-sans text-[1.12rem] font-medium tracking-[-0.025em] text-ink sm:text-[1.3rem]">
                 {group.label}
               </h3>
               <p className="mt-1 text-[0.8rem] leading-relaxed text-cocoa">{group.blurb}</p>

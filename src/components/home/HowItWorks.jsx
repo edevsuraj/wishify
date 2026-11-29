@@ -69,10 +69,12 @@ export default function HowItWorks() {
             How it works
             <span className="h-px w-6 bg-coral/50" />
           </p>
-          <h2 className="mt-4 font-elegant text-3xl font-medium tracking-[-0.005em] text-ink sm:text-[2.6rem]">
+          <h2 className="section-title mt-4">
             Three little steps to a big smile
           </h2>
-          <p className="script-note mt-3">simple, thoughtful, and a little magical</p>
+          <p className="mt-3 font-sans text-sm font-medium tracking-[0.01em] text-coral-deep sm:text-base">
+            simple, thoughtful, and a little magical
+          </p>
           <p className="mx-auto mt-4 max-w-xl text-[0.98rem] leading-relaxed text-cocoa">
             No apps to install, no accounts to create, no waiting for a text back. Just a thoughtful
             five-minute detour that someone will remember.
@@ -95,7 +97,9 @@ export default function HowItWorks() {
                     </span>
                     <span className="font-fancy text-[2.9rem] font-semibold leading-none text-ink/15">{step.number}</span>
                   </div>
-                  <h3 className="mt-6 text-xl font-semibold tracking-tight text-ink">{step.title}</h3>
+                  <h3 className="mt-6 font-sans text-lg font-semibold leading-snug tracking-[-0.02em] text-ink">
+                    {step.title}
+                  </h3>
                   <p className="mt-2 text-[0.9rem] leading-relaxed text-cocoa">{step.body}</p>
                   <div className="mt-5">{step.extra}</div>
                 </article>

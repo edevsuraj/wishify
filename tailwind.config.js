@@ -23,12 +23,20 @@ export default {
         sage: '#7E9A83',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        elegant: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // UI / body — clean geometric sans, great screen readability
+        sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Display / headings — editorial high-contrast serif, elegant & celebratory
+        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        elegant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        literary: ['Lora', 'Georgia', 'serif'],
+        card: ['"DM Serif Display"', 'Georgia', 'serif'],
+        label: ['"Libre Baskerville"', 'Georgia', 'serif'],
+        // Handwritten / card script
         script: ['Caveat', 'cursive'],
-        fancy: ['"Dancing Script"', 'Caveat', 'cursive'],
-        romantic: ['"Dancing Script"', 'Caveat', 'cursive'],
+        // Formal calligraphy script — romantic, invitations
+        fancy: ['"Great Vibes"', 'Caveat', 'cursive'],
+        romantic: ['"Great Vibes"', 'Caveat', 'cursive'],
+        signature: ['Allura', 'cursive'],
       },
       boxShadow: {
         soft: '0 1px 2px rgba(36,28,24,0.04), 0 12px 32px -12px rgba(36,28,24,0.16)',

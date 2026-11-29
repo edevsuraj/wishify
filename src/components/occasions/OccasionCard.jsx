@@ -63,7 +63,7 @@ export default function OccasionCard({
       )}
 
       <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-        <span className="block font-display text-[1.06rem] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[1.18rem]">
+        <span className="block font-sans text-[1rem] font-semibold leading-snug tracking-[-0.02em] text-white sm:text-[1.08rem]">
           {occasion.label}
         </span>
         <span className={`mt-1 block text-[0.68rem] leading-snug text-white/70 ${showBlurb ? '' : 'line-clamp-1'}`}>

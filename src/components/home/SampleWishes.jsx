@@ -85,7 +85,7 @@ export default function SampleWishes() {
             <span className="h-px w-6 bg-coral/50" />
             Words worth borrowing
           </p>
-          <h2 className="mt-4 font-elegant text-3xl font-medium tracking-[-0.005em] text-ink sm:text-[2.7rem] sm:leading-[1.1]">
+          <h2 className="section-title mt-4">
             When you can’t find the words,
             <span className="block font-elegant italic text-coral-deep">start with one of ours.</span>
           </h2>

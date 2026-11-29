@@ -1,4 +1,11 @@
-export default function PageHeader({ eyebrow, title, lead, children, align = 'left' }) {
+export default function PageHeader({
+  eyebrow,
+  title,
+  lead,
+  children,
+  align = 'left',
+  titleClassName = 'font-elegant text-[2.4rem] font-medium leading-[1.06] tracking-[-0.01em] sm:text-5xl',
+}) {
   const alignment = align === 'center' ? 'text-center items-center' : 'items-start'
   return (
     <section className="relative overflow-hidden border-b border-ink/[0.06]">
@@ -12,7 +19,7 @@ export default function PageHeader({ eyebrow, title, lead, children, align = 'le
           </p>
         )}
         <h1
-          className={`mt-4 font-elegant text-[2.4rem] font-medium leading-[1.06] tracking-[-0.01em] text-ink sm:text-5xl ${
+          className={`mt-4 ${titleClassName} text-ink ${
             align === 'center' ? 'max-w-3xl' : 'max-w-4xl'
           }`}
         >

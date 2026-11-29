@@ -222,7 +222,7 @@ export default function CoverScreen({ wish, onOpen }) {
             type="button"
             onClick={onOpen}
             aria-label="Open your surprise"
-            className="rounded-full outline-offset-8 transition-transform duration-500 hover:scale-[1.03] active:scale-[0.98]"
+            className="cursor-pointer rounded-full outline-offset-8 transition-transform duration-500 hover:scale-[1.03] active:scale-[0.98]"
           >
             <Envelope accent={cover.accent} occasion={occasion} />
           </button>
@@ -235,7 +235,7 @@ export default function CoverScreen({ wish, onOpen }) {
           onClick={onOpen}
           whileHover={reduced ? undefined : { y: -2, scale: 1.02 }}
           whileTap={reduced ? undefined : { scale: 0.97 }}
-          className="group relative mt-9 inline-flex items-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-[0.92rem] font-semibold shadow-[0_16px_34px_-16px_rgba(0,0,0,0.55)]"
+          className="group relative mt-9 inline-flex cursor-pointer items-center gap-2.5 overflow-hidden rounded-full px-6 py-3 text-[0.92rem] font-semibold shadow-[0_16px_34px_-16px_rgba(0,0,0,0.55)]"
           style={{ background: cover.button, color: cover.buttonText }}
         >
           <span
