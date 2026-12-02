@@ -383,7 +383,7 @@ export default function Create() {
     }
 
     const url = buildWishUrl(wish)
-    if (url.length > 4000) {
+    if (url.length > LIMITS.encoded) {
       toast('That link is too long to work reliably. Try shortening the message.', 'error')
       return
     }

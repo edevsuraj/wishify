@@ -2,16 +2,17 @@ import { OCCASION_IDS } from './occasions.js'
 import { SITE } from './site.js'
 import { DEFAULT_TEMPLATE_ID, TEMPLATE_IDS } from './templates.js'
 
-/** Hard limits keep links short, QR codes scannable, and decoding safe. */
+/** Hard limits keep links shareable and decoding safe. */
 export const LIMITS = {
   recipient: 40,
   sender: 40,
   heading: 60,
   relationship: 40,
-  message: 500,
-  // Readable links use percent-encoding for non-Latin text, so allow more
-  // characters than the old Base64 format while still rejecting huge payloads.
-  encoded: 12000,
+  message: 10000,
+  // Readable links use percent-encoding for non-Latin text, so a 10,000
+  // character message can expand several times over. This still rejects
+  // pathological payloads while allowing the full message limit through.
+  encoded: 100000,
 }
 
 const ANIMATIONS = ['full', 'subtle', 'none']
