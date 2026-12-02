@@ -263,6 +263,17 @@
     display: none;
   }
 
+  /* Long greetings must grow the scrollable card instead of being clipped by
+     flex centering. Keep anchoring off so revealing a tall card cannot start
+     the recipient halfway down the message. */
+  .wish-canvas {
+    overflow-anchor: none;
+  }
+
+  .wish-canvas [data-wish-content].justify-center {
+    justify-content: safe center;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
