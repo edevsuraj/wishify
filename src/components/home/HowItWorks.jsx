@@ -33,7 +33,7 @@ const STEPS = [
     icon: Palette,
     number: '02',
     title: 'Make it yours',
-    body: 'Pick from 12 hand-crafted designs, add names, a heading, and words that sound like you.',
+    body: 'Pick from 20 hand-crafted designs, add names, a heading, and words that sound like you.',
     extra: (
       <div className="flex items-center gap-1.5 rounded-xl border border-ink/10 bg-white px-2.5 py-2">
         {['#D14A66', '#E9A23B', '#7E9A83', '#4C5BAA', '#241C18'].map((color) => (

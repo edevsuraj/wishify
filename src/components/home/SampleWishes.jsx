@@ -34,7 +34,7 @@ const SAMPLES = [
     tab: 'Friendship',
     label: 'A note for your person',
     occasion: 'friendship',
-    template: 'cute-playful',
+    template: 'sakura-note',
     name: 'Zoya',
     heading: 'To My Favourite Human',
     message: getOccasion('friendship').messages[2],

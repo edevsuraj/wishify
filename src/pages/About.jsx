@@ -20,7 +20,7 @@ const VALUES = [
   {
     icon: Palette,
     title: 'Craft over templates',
-    body: 'Twelve distinct designs with their own typography, ornaments and motion — not twelve colour swaps.',
+    body: 'Twenty distinct designs with their own typography, ornaments and motion — not twenty colour swaps.',
   },
   {
     icon: Wind,

@@ -194,7 +194,7 @@ export default function Hero() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Sparkles className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                  <CountUp to={12} /> hand-crafted designs
+                  <CountUp to={20} /> hand-crafted designs
                 </span>
               </motion.div>
             </div>

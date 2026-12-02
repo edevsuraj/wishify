@@ -4,7 +4,7 @@ import { OCCASION_MAP } from './occasions.js'
  * Template catalogue. Metadata lives here (safe to import anywhere);
  * the actual React components live in `src/templates/index.js`.
  */
-export const TEMPLATES = [
+const TEMPLATE_CATALOGUE = [
   {
     id: 'elegant-celebration',
     name: 'Elegant Celebration',
@@ -74,28 +74,11 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'cute-playful',
-    name: 'Cute & Playful',
-    blurb: 'Sticker shapes, wiggly type and pure joy.',
-    vibe: 'Playful',
-    tags: ['birthday', 'friendship', 'congratulations', 'good-morning', 'custom', 'raksha-bandhan', 'holi', 'makar-sankranti'],
-    groups: ['everyday', 'hindu', 'regional'],
-    accent: '#F2A93B',
-    cover: {
-      bg: 'linear-gradient(150deg, #FFF3C4 0%, #FFE29A 55%, #FFD0B5 100%)',
-      ink: '#3A2A12',
-      muted: '#7E6434',
-      accent: '#E05A3F',
-      button: '#3A2A12',
-      buttonText: '#FFF3C4',
-    },
-  },
-  {
     id: 'golden-memories',
     name: 'Golden Memories',
     blurb: 'Warm film grain, a keepsake frame, sepia glow.',
     vibe: 'Nostalgic',
-    tags: ['anniversary', 'festival', 'thank-you', 'best-wishes', 'birthday', 'wedding', 'diwali', 'ganesh-chaturthi', 'durga-puja', 'gurpurab', 'pongal', 'chhath-puja', 'jain-diwali'],
+    tags: ['anniversary', 'festival', 'thank-you', 'best-wishes', 'birthday', 'wedding', 'diwali', 'dussehra', 'ganesh-chaturthi', 'durga-puja', 'gurpurab', 'pongal', 'chhath-puja', 'jain-diwali'],
     groups: ['everyday', 'hindu', 'sikh', 'jain', 'regional', 'islamic', 'christian'],
     accent: '#B98A46',
     cover: {
@@ -129,7 +112,7 @@ export const TEMPLATES = [
     name: 'Colorful Confetti',
     blurb: 'Bold gradients, paper ribbons, party energy.',
     vibe: 'Joyful',
-    tags: ['birthday', 'congratulations', 'festival', 'friendship', 'custom', 'holi', 'navratri', 'vaisakhi', 'bihu', 'independence-day'],
+    tags: ['birthday', 'congratulations', 'festival', 'friendship', 'custom', 'raksha-bandhan', 'holi', 'navratri', 'vaisakhi', 'bihu', 'independence-day'],
     groups: ['everyday', 'hindu', 'sikh', 'regional', 'national'],
     accent: '#E85D75',
     cover: {
@@ -159,23 +142,6 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'neon-celebration',
-    name: 'Neon Celebration',
-    blurb: 'After-dark glow, electric type, big-night energy.',
-    vibe: 'Electric',
-    tags: ['congratulations', 'birthday', 'festival', 'friendship', 'love', 'new-year', 'republic-day'],
-    groups: ['everyday', 'national', 'christian', 'hindu'],
-    accent: '#F45D9C',
-    cover: {
-      bg: 'linear-gradient(150deg, #0B0714 0%, #170B2C 55%, #080510 100%)',
-      ink: '#F4ECFF',
-      muted: '#A18BBF',
-      accent: '#6CF0E1',
-      button: '#F45D9C',
-      buttonText: '#170B2C',
-    },
-  },
-  {
     id: 'soft-pastel',
     name: 'Soft Pastel Dreams',
     blurb: 'Blush clouds, lilac light and a gentle whisper.',
@@ -193,23 +159,236 @@ export const TEMPLATES = [
     },
   },
   {
-    id: 'cinematic-surprise',
-    name: 'Cinematic Surprise',
-    blurb: 'Letterboxed, spotlighted — a wish with credits.',
-    vibe: 'Dramatic',
-    tags: ['love', 'anniversary', 'congratulations', 'custom', 'good-night', 'dussehra', 'good-friday', 'lohri', 'milad-un-nabi'],
-    groups: ['everyday', 'hindu', 'christian', 'regional', 'islamic', 'sikh'],
-    accent: '#D8B26A',
+    id: 'sunset-bloom',
+    name: 'Sunset Bloom',
+    blurb: 'Terracotta arches, a low sun and slow golden light.',
+    vibe: 'Boho',
+    tags: ['birthday', 'anniversary', 'thank-you', 'best-wishes', 'love', 'custom', 'diwali', 'pongal', 'onam', 'bihu', 'gudi-padwa'],
+    groups: ['everyday', 'hindu', 'regional'],
+    accent: '#C86A3E',
     cover: {
-      bg: 'linear-gradient(150deg, #08080A 0%, #17141A 55%, #060607 100%)',
-      ink: '#F4EEE2',
-      muted: '#948B7B',
-      accent: '#D8B26A',
-      button: '#F4EEE2',
-      buttonText: '#0B0A0C',
+      bg: 'linear-gradient(150deg, #FFF8EE 0%, #FBE3C8 50%, #E3A57C 100%)',
+      ink: '#5E2E1C',
+      muted: '#8A5136',
+      accent: '#B45F3D',
+      button: '#5E2E1C',
+      buttonText: '#FFF4E6',
+    },
+  },
+  {
+    id: 'ocean-calm',
+    name: 'Ocean Calm',
+    blurb: 'Sea glass, soft waves and one long, quiet breath.',
+    vibe: 'Coastal',
+    tags: ['birthday', 'thank-you', 'good-morning', 'friendship', 'best-wishes', 'custom', 'onam', 'easter', 'buddha-purnima', 'vesak'],
+    groups: ['everyday', 'christian', 'buddhist', 'regional'],
+    accent: '#3E8C8A',
+    cover: {
+      bg: 'linear-gradient(150deg, #F4FBFA 0%, #DDF0EE 50%, #A6D2CF 100%)',
+      ink: '#163A3A',
+      muted: '#4C7C78',
+      accent: '#2F7F7B',
+      button: '#163A3A',
+      buttonText: '#EAF7F5',
+    },
+  },
+  {
+    id: 'art-deco-gala',
+    name: 'Art Deco Gala',
+    blurb: 'Emerald velvet, gold geometry and old-Hollywood glamour.',
+    vibe: 'Glamorous',
+    tags: ['new-year', 'congratulations', 'wedding', 'anniversary', 'birthday', 'custom', 'christmas', 'diwali', 'independence-day', 'republic-day'],
+    groups: ['everyday', 'christian', 'hindu', 'national'],
+    accent: '#D4AF6A',
+    cover: {
+      bg: 'linear-gradient(150deg, #17453B 0%, #0E3029 55%, #061A16 100%)',
+      ink: '#F5EAD2',
+      muted: '#A8BFAF',
+      accent: '#D4AF6A',
+      button: '#D4AF6A',
+      buttonText: '#08231E',
+    },
+  },
+  {
+    id: 'kraft-twine',
+    name: 'Kraft & Twine',
+    blurb: 'Brown paper, garden twine and a pressed-flower stamp.',
+    vibe: 'Rustic',
+    tags: ['thank-you', 'friendship', 'wedding', 'birthday', 'best-wishes', 'custom', 'thanksgiving', 'christmas', 'onam', 'pongal'],
+    groups: ['everyday', 'christian', 'regional'],
+    accent: '#A9784E',
+    cover: {
+      bg: 'linear-gradient(150deg, #F1E4CD 0%, #E4D3B6 55%, #CDB691 100%)',
+      ink: '#3A2B1B',
+      muted: '#8A7054',
+      accent: '#9C7B4F',
+      button: '#3A2B1B',
+      buttonText: '#F7EFDD',
+    },
+  },
+  {
+    id: 'sakura-note',
+    name: 'Sakura Note',
+    blurb: 'Cherry blossom, rice paper and a brushstroke of ink.',
+    vibe: 'Serene',
+    tags: ['birthday', 'love', 'friendship', 'thank-you', 'good-morning', 'wedding', 'custom', 'easter', 'buddha-purnima', 'vesak', 'eid-al-fitr', 'ramadan'],
+    groups: ['everyday', 'christian', 'buddhist', 'islamic'],
+    accent: '#C2607C',
+    cover: {
+      bg: 'linear-gradient(150deg, #FFFCFA 0%, #F9E9EA 55%, #F2D8DD 100%)',
+      ink: '#3A2630',
+      muted: '#8A5E6C',
+      accent: '#C2607C',
+      button: '#3A2630',
+      buttonText: '#FDF5F4',
+    },
+  },
+  {
+    id: 'retro-postcard',
+    name: 'Retro Postcard',
+    blurb: 'Airmail stripes, a vintage stamp and a faraway hello.',
+    vibe: 'Vintage',
+    tags: ['good-morning', 'friendship', 'thank-you', 'birthday', 'best-wishes', 'custom', 'new-year', 'christmas', 'independence-day', 'republic-day'],
+    groups: ['everyday', 'christian', 'national'],
+    accent: '#C95A3E',
+    cover: {
+      bg: 'linear-gradient(150deg, #FBF2DF 0%, #F1E2C6 55%, #E2CCA6 100%)',
+      ink: '#2E3A44',
+      muted: '#8A7A62',
+      accent: '#2E4E6B',
+      button: '#2E3A44',
+      buttonText: '#FCF4E2',
+    },
+  },
+  {
+    id: 'cherry-gingham',
+    name: 'Cherry Gingham',
+    blurb: 'Red gingham, cream lace and a pair of hand-drawn cherries.',
+    vibe: 'Picnic',
+    tags: ['birthday', 'love', 'anniversary', 'friendship', 'thank-you', 'good-morning', 'custom', 'easter'],
+    groups: ['everyday', 'christian'],
+    accent: '#B23A4B',
+    cover: {
+      bg: 'linear-gradient(150deg, #FFF8F2 0%, #FBE4E2 55%, #F3C9C9 100%)',
+      ink: '#3E2430',
+      muted: '#8A5E6B',
+      accent: '#B23A4B',
+      button: '#B23A4B',
+      buttonText: '#FFF8F2',
+    },
+  },
+  {
+    id: 'blue-willow',
+    name: 'Blue Willow',
+    blurb: 'Blue-and-white porcelain, willow branches and fine gold light.',
+    vibe: 'Porcelain',
+    tags: ['wedding', 'anniversary', 'birthday', 'thank-you', 'best-wishes', 'good-morning', 'custom', 'easter', 'buddha-purnima', 'vesak', 'onam'],
+    groups: ['everyday', 'christian', 'buddhist', 'regional'],
+    accent: '#1F4E79',
+    cover: {
+      bg: 'linear-gradient(150deg, #FFFEFC 0%, #F1F8FA 50%, #DDEBF0 100%)',
+      ink: '#153A57',
+      muted: '#55788D',
+      accent: '#1F4E79',
+      button: '#1F4E79',
+      buttonText: '#F8FCFD',
+    },
+  },
+  {
+    id: 'terrazzo-studio',
+    name: 'Terrazzo Studio',
+    blurb: 'Colourful stone chips, a chunky ink frame and poster type.',
+    vibe: 'Graphic',
+    tags: ['birthday', 'friendship', 'congratulations', 'thank-you', 'custom', 'holi', 'navratri', 'new-year', 'independence-day'],
+    groups: ['everyday', 'hindu', 'national'],
+    accent: '#E8607A',
+    cover: {
+      bg: 'linear-gradient(150deg, #FBF6EE 0%, #F3EBDD 55%, #E8DDCB 100%)',
+      ink: '#211E1D',
+      muted: '#8A7B6B',
+      accent: '#E8607A',
+      button: '#211E1D',
+      buttonText: '#FFFCF5',
+    },
+  },
+  {
+    id: 'pressed-indigo',
+    name: 'Pressed Indigo',
+    blurb: 'Cyanotype paper, white ferns and a keepsake of quiet light.',
+    vibe: 'Botanical',
+    tags: ['good-night', 'love', 'thank-you', 'best-wishes', 'custom', 'anniversary', 'good-morning', 'buddha-purnima', 'vesak', 'mahavir-jayanti'],
+    groups: ['everyday', 'buddhist', 'jain'],
+    accent: '#8FB2D4',
+    cover: {
+      bg: 'linear-gradient(150deg, #244477 0%, #172F59 50%, #0A1733 100%)',
+      ink: '#EAF1F7',
+      muted: '#A8C1D8',
+      accent: '#C9DDEB',
+      button: '#EAF1F7',
+      buttonText: '#102145',
+    },
+  },
+  {
+    id: 'rose-window',
+    name: 'Rose Window',
+    blurb: 'Jewel glass, gold tracery and a cathedral of colour.',
+    vibe: 'Luminous',
+    tags: ['wedding', 'anniversary', 'love', 'christmas', 'new-year', 'congratulations', 'birthday', 'custom', 'diwali', 'easter', 'good-friday'],
+    groups: ['everyday', 'christian', 'hindu'],
+    accent: '#D9B26A',
+    cover: {
+      bg: 'linear-gradient(150deg, #1D2440 0%, #0C1125 55%, #070A16 100%)',
+      ink: '#F5E8D0',
+      muted: '#B9A77E',
+      accent: '#D9B26A',
+      button: '#D9B26A',
+      buttonText: '#0B1124',
     },
   },
 ]
+
+/**
+ * Display order: blush and pink first, deepest black last.
+ * Kept separate from the metadata so the palette can be tuned without moving
+ * whole template objects around.
+ */
+const PALETTE_ORDER = [
+  // blush, pink and picnic red
+  'romantic-hearts',
+  'soft-pastel',
+  'sakura-note',
+  'colorful-confetti',
+  'cherry-gingham',
+  // light, botanical and handmade
+  'elegant-celebration',
+  'floral-garden',
+  'blue-willow',
+  'paper-card',
+  'ocean-calm',
+  'terrazzo-studio',
+  // warm, earthy and nostalgic
+  'sunset-bloom',
+  'kraft-twine',
+  'retro-postcard',
+  'golden-memories',
+  // deep and dark, ending in black
+  'art-deco-gala',
+  'rose-window',
+  'magical-night-sky',
+  'pressed-indigo',
+  'minimal-luxury',
+]
+
+const PALETTE_RANK = new Map(PALETTE_ORDER.map((id, index) => [id, index]))
+
+const paletteSort = (templates) =>
+  [...templates].sort((a, b) => {
+    const aRank = PALETTE_RANK.get(a.id) ?? Number.MAX_SAFE_INTEGER
+    const bRank = PALETTE_RANK.get(b.id) ?? Number.MAX_SAFE_INTEGER
+    return aRank - bRank
+  })
+
+export const TEMPLATES = paletteSort(TEMPLATE_CATALOGUE)
 
 export const TEMPLATES_BY_ID = Object.fromEntries(TEMPLATES.map((t) => [t.id, t]))
 export const TEMPLATE_IDS = TEMPLATES.map((t) => t.id)
@@ -219,8 +398,7 @@ export function getTemplate(id) {
   return TEMPLATES_BY_ID[id] || TEMPLATES_BY_ID[DEFAULT_TEMPLATE_ID]
 }
 
-export function getTemplatesForOccasion(occasionId) {
-  if (!occasionId) return TEMPLATES
+function getRelevantTemplates(occasionId) {
   const occasionGroup = OCCASION_MAP[occasionId]?.group
   const direct = TEMPLATES.filter((t) => t.tags.includes(occasionId))
   const byGroup = TEMPLATES.filter(
@@ -230,9 +408,13 @@ export function getTemplatesForOccasion(occasionId) {
   return [...direct, ...byGroup, ...rest]
 }
 
+export function getTemplatesForOccasion(occasionId) {
+  if (!occasionId) return TEMPLATES
+  return paletteSort(getRelevantTemplates(occasionId))
+}
+
 export function suggestedTemplates(occasionId) {
-  if (!occasionId) return TEMPLATES.slice(0, 4)
-  return getTemplatesForOccasion(occasionId).slice(0, 4)
+  return (occasionId ? getRelevantTemplates(occasionId) : TEMPLATES).slice(0, 4)
 }
 
 export function getTemplateTheme(templateId) {

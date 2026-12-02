@@ -7,7 +7,7 @@ Wishify is a client-side React app for creating and sharing greeting cards. Pick
 ## Highlights
 
 - **51 occasions** across everyday moments, religious and cultural festivals, national days, and regional celebrations.
-- **12 distinct template designs** with their own typography, layout, colour, and motion — not palette swaps of one card.
+- **20 distinct template designs** with their own typography, layout, colour, and motion — not palette swaps of one card.
 - **Image-led discovery** on the homepage, create flow, template gallery, and recipient cover.
 - **Bilingual writing help** with English and Hindi heading/message suggestions.
 - **Premium but restrained motion**: page transitions, scroll reveals, envelope opening, text reveals, hover previews, and occasion-aware effects.
@@ -148,7 +148,7 @@ src/
     share.js         Readable link encode/decode, legacy links, limits, validation
     sample.js        Sample names and wishes
   pages/             Route-level pages
-  templates/         The 12 greeting layouts
+  templates/         The 20 greeting layouts
 public/
   images/            Locally stored occasion and hero photography
   _redirects         SPA fallback for Cloudflare Pages

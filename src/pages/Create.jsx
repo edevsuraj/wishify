@@ -582,8 +582,8 @@ export default function Create() {
               transition={{ duration: 0.3, delay: 0.16 }}
             >
               {occasion
-                ? `Browse twelve hand-crafted designs, with ${occasion.label} favourites up front.`
-                : 'Browse twelve hand-crafted designs, each with its own colors, typography, and details.'}
+                ? `Browse twenty hand-crafted designs, from soft pinks to deep blacks — ${occasion.label} favourites are marked.`
+                : 'Browse twenty hand-crafted designs, from soft pinks to deep blacks.'}
             </motion.p>
           </div>
           <motion.button
