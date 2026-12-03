@@ -6,7 +6,7 @@ import TemplateThumb from '../components/templates/TemplateThumb.jsx'
 import { TEMPLATES } from '../lib/templates.js'
 
 export default function NotFound() {
-  usePageMeta('Page not found', 'This page wandered off. Find your way back to Wishify and create a wish instead.')
+  usePageMeta('Page not found', 'This page wandered off. Find your way back to Wishify and create a wish instead.', { noindex: true })
 
   return (
     <section className="relative overflow-hidden">

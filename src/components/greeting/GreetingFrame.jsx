@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { useReducedMotion } from 'framer-motion'
 import { getTemplateComponent } from '../../templates/index.js'
 
 /**
@@ -7,10 +6,7 @@ import { getTemplateComponent } from '../../templates/index.js'
  * so what the creator sees is exactly what the recipient gets.
  */
 export default function GreetingFrame({ wish, className = '' }) {
-  const reduced = useReducedMotion()
   const Template = getTemplateComponent(wish.template)
-  const setting = wish.animation || 'full'
-  const motionMode = reduced || setting === 'none' ? 'off' : setting
   const frameRef = useRef(null)
 
   useLayoutEffect(() => {
@@ -50,13 +46,17 @@ export default function GreetingFrame({ wish, className = '' }) {
 
     updateMessageLayout()
     message.addEventListener('scroll', updateScrollState, { passive: true })
-    const observer = new ResizeObserver(updateMessageLayout)
-    observer.observe(message)
-    observer.observe(content)
+    const observer = typeof ResizeObserver === 'undefined'
+      ? null
+      : new ResizeObserver(updateMessageLayout)
+    observer?.observe(message)
+    observer?.observe(content)
+    if (!observer) window.addEventListener('resize', updateMessageLayout)
 
     return () => {
       message.removeEventListener('scroll', updateScrollState)
-      observer.disconnect()
+      observer?.disconnect()
+      if (!observer) window.removeEventListener('resize', updateMessageLayout)
     }
   }, [wish])
 
@@ -80,7 +80,7 @@ export default function GreetingFrame({ wish, className = '' }) {
     <div
       ref={frameRef}
       className={`relative h-full w-full ${className}`}
-      data-motion={motionMode}
+      data-motion="off"
       data-template={wish.template}
     >
       <Template wish={wish} />

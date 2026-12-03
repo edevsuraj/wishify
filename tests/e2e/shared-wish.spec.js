@@ -25,7 +25,7 @@ const VIEWPORTS = [
   { name: 'narrow mobile', width: 320, height: 568 },
 ]
 
-function sharedWishPath({
+function wishParams({
   template,
   message,
   occasion = 'birthday',
@@ -34,7 +34,7 @@ function sharedWishPath({
   heading = 'Happy Birthday',
   relationship = 'Best friend',
 }) {
-  const params = new URLSearchParams({
+  return new URLSearchParams({
     v: '1',
     occasion,
     template,
@@ -44,9 +44,11 @@ function sharedWishPath({
     heading,
     relationship,
     motion: 'none',
-  })
+  }).toString()
+}
 
-  return `/wish/?e2e=${Date.now()}-${Math.random().toString(36).slice(2)}#${params.toString()}`
+function sharedWishPath(options) {
+  return `/wish/?e2e=${Date.now()}-${Math.random().toString(36).slice(2)}#${wishParams(options)}`
 }
 
 async function readLayout(page) {
@@ -121,9 +123,7 @@ async function readLayout(page) {
   })
 }
 
-async function openSharedWish(page, options) {
-  await page.goto(sharedWishPath(options))
-
+async function revealGreeting(page) {
   // The cover has both an envelope button (aria-label "Open your surprise")
   // and the visible CTA; target the CTA by its exact visible label.
   const openButton = page.getByRole('button', { name: 'Open Your Surprise', exact: true })
@@ -153,6 +153,22 @@ async function openSharedWish(page, options) {
   )
 
   return readLayout(page)
+}
+
+async function openSharedWish(page, options) {
+  // DOMContentLoaded is enough for this client-rendered page; waiting for
+  // `load` also waits on external font stylesheets, which can abort or stall.
+  await page.goto(sharedWishPath(options), { waitUntil: 'domcontentloaded' })
+  return revealGreeting(page)
+}
+
+// Reusing the loaded app for the other message lengths saves a full page load
+// per scenario while still exercising the real hash-change path.
+async function switchSharedWish(page, options) {
+  await page.evaluate((hash) => {
+    window.location.hash = hash
+  }, `#${wishParams(options)}`)
+  return revealGreeting(page)
 }
 
 function expectContained(layout, label) {
@@ -186,13 +202,13 @@ for (const viewport of VIEWPORTS) {
 
     for (const template of TEMPLATE_IDS) {
       test(`${template} keeps every message length inside the card`, async ({ page }) => {
-        for (const scenario of SCENARIOS) {
+        for (const [index, scenario] of SCENARIOS.entries()) {
           await test.step(scenario.name, async () => {
             const label = `${template} / ${scenario.name} / ${viewport.width}x${viewport.height}`
-            const layout = await openSharedWish(page, {
-              template,
-              message: scenario.message,
-            })
+            const options = { template, message: scenario.message }
+            const layout = index === 0
+              ? await openSharedWish(page, options)
+              : await switchSharedWish(page, options)
 
             expectContained(layout, label)
             expect(layout.message.text.trim(), `${label}: message text changed`).toBe(

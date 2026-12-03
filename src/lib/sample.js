@@ -64,6 +64,6 @@ export function createSampleWish(occasionId = 'birthday', templateId = DEFAULT_T
     heading: occasion.heading,
     relationship: '',
     message: occasion.messages[0],
-    animation: 'full',
+    animation: 'none',
   }
 }

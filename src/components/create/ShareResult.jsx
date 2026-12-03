@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { motion, useReducedMotion } from 'framer-motion'
 import {
   Check,
   Copy,
@@ -18,7 +17,6 @@ import { whatsappShareUrl } from '../../lib/share.js'
 
 export default function ShareResult({ wish, url, onEdit, onCreateAnother }) {
   const { toast } = useToast()
-  const reduced = useReducedMotion()
   const [copied, setCopied] = useState(false)
   const isLong = url.length > 1600
 
@@ -53,14 +51,11 @@ export default function ShareResult({ wish, url, onEdit, onCreateAnother }) {
   return (
     <div>
       <div className="text-center">
-        <motion.span
-          initial={reduced ? false : { scale: 0.6, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+        <span
           className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-sage/15 text-sage shadow-[0_0_0_10px_rgba(126,154,131,0.06)]"
         >
           <Check className="h-8 w-8" strokeWidth={2.4} aria-hidden="true" />
-        </motion.span>
+        </span>
         <p className="eyebrow mt-6 justify-center">
           <span className="h-px w-6 bg-sage/50" />
           Link ready

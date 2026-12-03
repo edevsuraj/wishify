@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Copy, Quote } from 'lucide-react'
 import { getOccasion } from '../../lib/occasions.js'
 import { getTemplate } from '../../lib/templates.js'
@@ -53,19 +52,9 @@ const SAMPLES = [
 
 export default function SampleWishes() {
   const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const reduced = useReducedMotion()
   const { toast } = useToast()
   const sample = SAMPLES[active]
   const template = getTemplate(sample.template)
-
-  useEffect(() => {
-    if (paused || reduced) return undefined
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % SAMPLES.length)
-    }, 7000)
-    return () => window.clearInterval(timer)
-  }, [paused, reduced])
 
   const handleCopy = async () => {
     const ok = await copyText(sample.message)
@@ -98,10 +87,6 @@ export default function SampleWishes() {
             className="mt-8 flex flex-wrap gap-2"
             role="tablist"
             aria-label="Example wishes"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocusCapture={() => setPaused(true)}
-            onBlurCapture={() => setPaused(false)}
           >
             {SAMPLES.map((item, index) => (
               <button
@@ -135,14 +120,7 @@ export default function SampleWishes() {
           <div className="relative rounded-[2rem] border border-ink/[0.07] bg-white p-6 shadow-soft sm:p-9">
             <Quote className="h-8 w-8 text-coral/50" aria-hidden="true" />
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={sample.id}
-                initial={reduced ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: reduced ? 0.01 : 0.35 }}
-              >
+            <div>
                 <blockquote>
                   <p className="mt-2 font-display text-[1.45rem] italic leading-[1.5] text-ink sm:text-[1.75rem]">
                     “{sample.message}”
@@ -159,8 +137,7 @@ export default function SampleWishes() {
                     </div>
                   </footer>
                 </blockquote>
-              </motion.div>
-            </AnimatePresence>
+            </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-ink/[0.08] pt-5">
               <button

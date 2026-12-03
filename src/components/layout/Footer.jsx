@@ -40,7 +40,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {CREATE_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="link-underline">
+                  <Link to={link.to} className="link-underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                     {link.label}
                   </Link>
                 </li>
@@ -53,7 +53,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {SITE_LINKS.map((link) => (
                 <li key={link.to}>
-                  <Link to={link.to} className="link-underline">
+                  <Link to={link.to} className="link-underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
                     {link.label}
                   </Link>
                 </li>
@@ -65,14 +65,14 @@ export default function Footer() {
         <div className="mt-10 flex flex-col gap-4 border-t border-ink/[0.08] pt-6 text-[0.72rem] text-taupe sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Wishify · Made with care in India</span>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <a href={`mailto:${SITE.email}`} className="link-underline">
+            <a href={`mailto:${SITE.email}`} className="link-underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
               {SITE.email}
             </a>
-            <a href={SITE.donate} target="_blank" rel="noopener noreferrer" className="link-underline">
+            <a href={SITE.donate} target="_blank" rel="noopener noreferrer" className="link-underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
               Donate
             </a>
-            <UpiButton className="link-underline inline-flex items-center gap-1.5 transition-colors hover:text-ink" />
-            <a href={SITE.moreApps} target="_blank" rel="noopener noreferrer" className="link-underline">
+            <UpiButton className="link-underline inline-flex items-center gap-1.5 transition-colors hover:text-ink max-sm:min-h-11" />
+            <a href={SITE.moreApps} target="_blank" rel="noopener noreferrer" className="link-underline max-sm:inline-flex max-sm:min-h-11 max-sm:items-center">
               More apps
             </a>
           </div>

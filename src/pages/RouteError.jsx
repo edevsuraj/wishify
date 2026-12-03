@@ -7,7 +7,7 @@ import usePageMeta from '../lib/usePageMeta.js'
 export default function RouteError() {
   const error = useRouteError()
   const status = isRouteErrorResponse(error) ? error.status : null
-  usePageMeta('Something went wrong', 'An unexpected error occurred. Return to Wishify and try again.')
+  usePageMeta('Something went wrong', 'An unexpected error occurred. Return to Wishify and try again.', { noindex: true })
 
   return (
     <div className="flex min-h-svh flex-col bg-cream">

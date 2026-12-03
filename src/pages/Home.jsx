@@ -8,8 +8,8 @@ import AdSlot from '../components/ads/AdSlot.jsx'
 
 export default function Home() {
   usePageMeta(
-    'Make Someone’s Day Extra Special',
-    'Create a beautiful personalized digital wish for someone you love. Pick a design, write your message, and share one link. Free, no sign-up.',
+    'Personalized Wish Cards & Greeting Links',
+    'Create a beautiful personalized wish for birthdays, anniversaries and festivals. Choose from 20 designs, write your message, and share one private link — free, with no sign-up.',
   )
 
   return (

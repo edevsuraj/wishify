@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-# Wishes live in the URL fragment, so there is nothing private to crawl here.
+# Shared /wish links are private and carry a noindex directive.
+Sitemap: https://wishify-ten.vercel.app/sitemap.xml

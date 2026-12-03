@@ -42,7 +42,7 @@ export default function Privacy() {
                 'The occasion you chose.',
                 'The recipient’s name and, optionally, your name and relationship.',
                 'Your personal message and optional short heading.',
-                'The selected design and animation preference.',
+                'The selected design and wish details.',
               ]}
             />
             <p>
@@ -89,7 +89,7 @@ export default function Privacy() {
             </p>
             <BulletList
               items={[
-                'Ads are clearly labelled and placed outside the greeting itself. They never cover or interrupt a greeting animation.',
+                'Ads are clearly labelled and placed outside the greeting itself. They never cover or interrupt a greeting.',
                 'You are never asked to click an ad to unlock a feature.',
                 'When ads are enabled and you consent, Google and its partners may use cookies or similar technologies to serve and measure ads. Google may personalise ads based on your activity on this and other sites.',
                 'You can decline ads; the site continues to work fully. You can change your choice later by clearing this site’s data in your browser settings.',

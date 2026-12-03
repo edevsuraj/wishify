@@ -16,7 +16,6 @@ export default defineConfig({
       'react/jsx-runtime',
       'react/jsx-dev-runtime',
       'react-router-dom',
-      'framer-motion',
       'lucide-react',
       'qrcode',
     ],
@@ -24,21 +23,12 @@ export default defineConfig({
   build: {
     target: 'es2020',
     cssCodeSplit: true,
-    // Increase chunk size warning threshold (framer-motion is intentionally large)
+    // Keep an eye on the size of the heavier route-specific bundles.
     chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          // Isolate the heaviest dependencies into named chunks.
-          // Keep framer-motion and all its motion-* sub-packages in one chunk.
-          // Do NOT split react / react-dom / react-router from each other — they
-          // share internal helpers and separating them causes a circular reference
-          // with framer-motion which also imports react.
-          if (
-            id.includes('framer-motion') ||
-            id.includes('/motion-dom/') ||
-            id.includes('/motion-utils/')
-          ) return 'motion'
+          // Keep React, React DOM, and React Router together to avoid cycles.
           if (
             id.includes('/react-dom/') ||
             id.includes('/react-router') ||

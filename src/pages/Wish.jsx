@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { AlertTriangle, ArrowRight, Heart, MailOpen } from 'lucide-react'
+import { AlertTriangle, Heart, MailOpen } from 'lucide-react'
 import usePageMeta from '../lib/usePageMeta.js'
 import { readWishHash } from '../lib/share.js'
 import { getTemplate } from '../lib/templates.js'
 import Button from '../components/ui/Button.jsx'
 import WishStage from '../components/greeting/WishStage.jsx'
+import { preloadTemplate } from '../templates/index.js'
 
 function WishFallback({ result }) {
   const isEmpty = result.reason === 'empty'
@@ -14,12 +14,7 @@ function WishFallback({ result }) {
   return (
     <div className="flex min-h-svh flex-col bg-cream">
       <main className="flex flex-1 items-center justify-center px-5 py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="w-full max-w-lg text-center"
-        >
+        <div className="w-full max-w-lg text-center">
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-white text-coral shadow-soft ring-1 ring-ink/[0.05]">
             {isEmpty ? (
               <MailOpen className="h-7 w-7" aria-hidden="true" />
@@ -53,7 +48,7 @@ function WishFallback({ result }) {
               Create your own wish
             </Button>
           </div>
-        </motion.div>
+        </div>
       </main>
 
       <footer className="container-page flex items-center justify-center gap-1.5 border-t border-ink/[0.06] py-5 text-xs text-taupe">
@@ -86,11 +81,18 @@ export default function Wish() {
   const wish = result.ok ? result.wish : null
   const template = wish ? getTemplate(wish.template) : null
 
+  // Start fetching the selected design's chunk while the cover is still sealed.
+  useEffect(() => {
+    if (!wish?.template) return
+    preloadTemplate(wish.template).catch(() => {})
+  }, [wish?.template])
+
   usePageMeta(
     result.ok ? `A wish for ${result.wish.recipient}` : 'A wish',
     result.ok
       ? `A personalized ${result.wish.occasion} wish for ${result.wish.recipient}${result.wish.sender ? `, from ${result.wish.sender}` : ''}.`
       : 'This Wishify link could not be opened.',
+    { path: '/wish', noindex: true },
   )
 
   useEffect(() => {
@@ -108,7 +110,7 @@ export default function Wish() {
 
   return (
     <div className="relative h-svh select-none overflow-hidden" style={{ background: cover.bg }}>
-      <WishStage key={stageKey} wish={wish} interactive />
+      <WishStage key={stageKey} wish={wish} />
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-3">
         <Link

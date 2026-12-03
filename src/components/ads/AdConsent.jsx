@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Cookie } from 'lucide-react'
 import { useAdsConsent } from './AdsProvider.jsx'
 import { ADS } from '../../lib/site.js'
@@ -11,13 +10,9 @@ export default function AdConsent() {
   const visible = ADS.enabled && consent === null
 
   return (
-    <AnimatePresence>
+    <>
       {visible && (
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 30 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        <div
           className="fixed inset-x-3 bottom-3 z-[90] sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[25rem]"
           role="dialog"
           aria-label="Advertising preferences"
@@ -55,8 +50,8 @@ export default function AdConsent() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       )}
-    </AnimatePresence>
+    </>
   )
 }

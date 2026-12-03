@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
-import ScrollToTop, { PageLoader } from './components/layout/ScrollToTop.jsx'
+import ScrollToTop from './components/layout/ScrollToTop.jsx'
 import { ToastProvider } from './components/ui/Toast.jsx'
 import { AdsProvider } from './components/ads/AdsProvider.jsx'
 
@@ -20,7 +20,7 @@ export default function App() {
     <AdsProvider>
       <ToastProvider>
         <ScrollToTop />
-        <Suspense fallback={<PageLoader />}>
+        <Suspense fallback={null}>
           <Routes>
             <Route path="/wish" element={<Wish />} errorElement={<RouteError />} />
             <Route element={<Layout />} errorElement={<RouteError />}>

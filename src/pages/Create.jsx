@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowRight,
-  Ban,
   Check,
   ChevronLeft,
   Copy,
-  Feather,
   Heart,
   Languages,
   Lock,
@@ -53,12 +50,6 @@ import AdSlot from '../components/ads/AdSlot.jsx'
 import { useToast } from '../components/ui/Toast.jsx'
 import OccasionCard from '../components/occasions/OccasionCard.jsx'
 
-const ANIMATION_OPTIONS = [
-  { id: 'full', label: 'Full', hint: 'All the magic', icon: Sparkles },
-  { id: 'subtle', label: 'Subtle', hint: 'Softer motion', icon: Feather },
-  { id: 'none', label: 'None', hint: 'Still & calm', icon: Ban },
-]
-
 const STEP_ERROR_KEYS = {
   1: ['occasion'],
   2: ['template'],
@@ -73,7 +64,7 @@ const EMPTY_DRAFT = {
   heading: '',
   relationship: '',
   message: '',
-  animation: 'full',
+  animation: 'none',
   lang: 'en',
 }
 
@@ -196,8 +187,6 @@ function DesignOption({ template, selected, recommended, onSelect, onHover, occa
 }
 
 export default function Create() {
-  const reducedMotion = useReducedMotion()
-
   usePageMeta(
     'Create a wish',
     'Choose an occasion, pick a design, write your message, and generate one shareable link. Free, private, and no sign-up.',
@@ -559,44 +548,26 @@ export default function Create() {
       <div>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <motion.p
-              className="label-tiny"
-              initial={reducedMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25, delay: 0.04 }}
-            >
+            <p className="label-tiny">
               Step 2 of 3
-            </motion.p>
-            <motion.h2
-              className="mt-1 font-sans text-[1.55rem] font-semibold tracking-[-0.035em] text-ink sm:text-[1.8rem]"
-              initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 26, delay: 0.08 }}
-            >
+            </p>
+            <h2 className="mt-1 font-sans text-[1.55rem] font-semibold tracking-[-0.035em] text-ink sm:text-[1.8rem]">
               Pick a look that feels like them.
-            </motion.h2>
-            <motion.p
-              className="mt-2 max-w-xl text-sm leading-relaxed text-cocoa"
-              initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: 0.16 }}
-            >
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-cocoa">
               {occasion
                 ? `Browse twenty hand-crafted designs, from soft pinks to deep blacks — ${occasion.label} favourites are marked.`
                 : 'Browse twenty hand-crafted designs, from soft pinks to deep blacks.'}
-            </motion.p>
+            </p>
           </div>
-          <motion.button
+          <button
             type="button"
             onClick={suggestTemplate}
             className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-ink/12 bg-white px-3.5 py-2 text-xs font-semibold text-cocoa transition hover:-translate-y-0.5 hover:border-coral/30 hover:text-ink"
-            initial={reducedMotion ? false : { opacity: 0, x: 8 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.28, delay: 0.2 }}
           >
             <Shuffle className="h-3.5 w-3.5 text-coral" aria-hidden="true" />
             Surprise me
-          </motion.button>
+          </button>
         </div>
 
         <div className="mt-5 grid gap-5 xl:grid-cols-[1fr_286px]">
@@ -606,19 +577,8 @@ export default function Create() {
               aria-label="Choose a design"
               className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3"
             >
-              {ordered.map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  initial={reducedMotion ? false : { opacity: 0, y: 12, scale: 0.985 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  whileHover={reducedMotion ? undefined : { y: -3 }}
-                  whileTap={reducedMotion ? undefined : { scale: 0.985 }}
-                  transition={{
-                    duration: 0.34,
-                    delay: reducedMotion ? 0 : 0.2 + Math.min(index * 0.035, 0.28),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
+              {ordered.map((item) => (
+                <div key={item.id}>
                   <DesignOption
                     template={item}
                     selected={wish.template === item.id}
@@ -627,7 +587,7 @@ export default function Create() {
                     onHover={setHoverTemplate}
                     occasionId={wish.occasion}
                   />
-                </motion.div>
+                </div>
               ))}
             </div>
 
@@ -642,12 +602,7 @@ export default function Create() {
             </div>
           </div>
 
-          <motion.aside
-            className="xl:sticky xl:top-24 xl:self-start"
-            initial={reducedMotion ? false : { opacity: 0, x: 12 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.35, delay: 0.2 }}
-          >
+          <aside className="xl:sticky xl:top-24 xl:self-start">
             <div className="overflow-hidden rounded-[1.4rem] border border-ink/[0.08] bg-[#EAE1D4] p-2 shadow-soft">
               <div className="relative overflow-hidden rounded-2xl bg-white shadow-sm">
                 <TemplateThumb
@@ -683,7 +638,7 @@ export default function Create() {
             <p className="mt-2.5 px-1 text-center text-[0.65rem] leading-relaxed text-taupe">
               Hover a design to see it larger. The preview matches the final greeting.
             </p>
-          </motion.aside>
+          </aside>
         </div>
       </div>
     )
@@ -933,36 +888,6 @@ export default function Create() {
             )}
           </div>
 
-          <fieldset>
-            <legend className="field-label">
-              Animation preference
-              <span className="text-[0.65rem] font-normal text-taupe">Reduced motion is always respected</span>
-            </legend>
-            <div className="grid grid-cols-3 gap-2">
-              {ANIMATION_OPTIONS.map((option) => {
-                const Icon = option.icon
-                const active = wish.animation === option.id
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={active}
-                    onClick={() => update('animation', option.id)}
-                    className={`flex flex-col items-start gap-1.5 rounded-xl border px-3 py-2.5 text-left transition ${
-                      active
-                        ? 'border-coral/40 bg-coral/[0.06] text-ink'
-                        : 'border-ink/10 bg-white text-cocoa hover:border-ink/20'
-                    }`}
-                  >
-                    <Icon className={`h-4 w-4 ${active ? 'text-coral' : 'text-taupe'}`} aria-hidden="true" />
-                    <span className="text-[0.78rem] font-semibold">{option.label}</span>
-                    <span className="text-[0.62rem] leading-none text-taupe">{option.hint}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </fieldset>
         </div>
 
         <div className="lg:sticky lg:top-24 lg:self-start">
@@ -1059,14 +984,7 @@ export default function Create() {
 
       <div className="container-page pb-16">
         <div className="relative rounded-[1.8rem] border border-ink/[0.07] bg-paper p-4 shadow-soft sm:rounded-[2rem] sm:p-7 lg:p-8">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={generated ? 'share-result' : `step-${step}`}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div key={generated ? 'share-result' : `step-${step}`}>
               {generated ? (
                 <ShareResult
                   wish={wish}
@@ -1084,8 +1002,7 @@ export default function Create() {
               ) : (
                 renderStepThree()
               )}
-            </motion.div>
-          </AnimatePresence>
+            </div>
         </div>
 
         {!generated && (
