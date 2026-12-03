@@ -1,4 +1,4 @@
-import { HeartIcon, SparkleIcon, wishCopy } from './parts.jsx'
+import { HeartIcon, Message, SparkleIcon, wishCopy } from './parts.jsx'
 
 /** 16 — Brown paper, garden twine and a pressed-flower stamp. */
 export default function KraftTwine({ wish }) {
@@ -75,12 +75,11 @@ export default function KraftTwine({ wish }) {
                 {heading}
               </h2>
 
-              <p
-                className="mt-4 whitespace-pre-line text-[#40301E]"
+              <Message
+                text={message}
+                className="mt-4 text-[#40301E]"
                 style={{ fontSize: 'clamp(1rem, 3.4cqw, 1.2rem)', lineHeight: 1.8 }}
-              >
-                {message}
-              </p>
+              />
 
               <div className="mt-7 flex items-end justify-between gap-4">
                 <div className="flex items-center gap-2 text-[#9C7B4F]">

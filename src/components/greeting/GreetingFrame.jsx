@@ -14,13 +14,11 @@ export default function GreetingFrame({ wish, className = '' }) {
   const frameRef = useRef(null)
 
   useEffect(() => {
-    const canvas = frameRef.current?.querySelector('.wish-canvas')
-    if (!canvas) return undefined
+    const message = frameRef.current?.querySelector('.wish-message')
+    if (!message) return undefined
 
-    // A long greeting turns the card into a scroll area. Start it at the top,
-    // even if the browser tries to preserve the cover screen's scroll anchor.
     const resetScroll = () => {
-      canvas.scrollTop = 0
+      message.scrollTop = 0
     }
     const frame = window.requestAnimationFrame(resetScroll)
     resetScroll()

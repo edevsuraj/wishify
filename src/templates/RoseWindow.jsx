@@ -69,7 +69,7 @@ export default function RoseWindow({ wish }) {
       </div>
 
       <div data-wish-content className="relative z-10 flex min-h-full flex-col items-center justify-start px-[14%] pb-[9%] text-center">
-        <span aria-hidden="true" className="h-[46%] w-px shrink-0" />
+        <span aria-hidden="true" className="h-[39%] w-px shrink-0" />
 
         <div className="flex items-center gap-2 text-[#D9B26A]">
           <Diamond />

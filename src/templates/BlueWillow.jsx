@@ -86,7 +86,6 @@ export default function BlueWillow({ wish }) {
       <div
         data-wish-content
         className="relative z-10 flex min-h-full flex-col items-center justify-center px-[15%] py-[3%] text-center"
-        style={{ justifyContent: 'safe center' }}
       >
         <span className="flex items-center gap-2 text-[#1F4E79]">
           <span className="h-px w-6 bg-current opacity-35" />

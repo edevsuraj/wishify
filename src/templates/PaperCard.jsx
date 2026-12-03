@@ -1,4 +1,4 @@
-import { HeartIcon, SparkleIcon, wishCopy } from './parts.jsx'
+import { HeartIcon, Message, SparkleIcon, wishCopy } from './parts.jsx'
 
 /** 9 — A handwritten card, washi tape and notebook paper. */
 export default function PaperCard({ wish }) {
@@ -52,12 +52,11 @@ export default function PaperCard({ wish }) {
                 {heading}
               </h2>
 
-              <p
-                className="mt-4 whitespace-pre-line font-script text-[#3F3125]"
+              <Message
+                text={message}
+                className="mt-4 font-script text-[#3F3125]"
                 style={{ fontSize: 'clamp(1.12rem,4.9cqw,1.7rem)', lineHeight: 1.5 }}
-              >
-                {message}
-              </p>
+              />
 
               <div className="mt-7 flex items-end justify-between gap-4">
                 <div className="flex items-center gap-2 text-[#B06A4A]">

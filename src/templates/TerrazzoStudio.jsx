@@ -52,9 +52,8 @@ export default function TerrazzoStudio({ wish }) {
       <div
         data-wish-content
         className="relative z-10 flex min-h-full flex-col items-center justify-center px-[7%] py-[2%]"
-        style={{ justifyContent: 'safe center' }}
       >
-        <div className="relative w-full max-w-[38rem] rotate-[0.5deg] border-2 border-[#211E1D] bg-[#FFFCF5] px-[8%] py-[5%] shadow-[12px_12px_0_#211E1D]">
+        <div className="relative flex flex-1 flex-col justify-between w-full max-w-[38rem] rotate-[0.5deg] border-2 border-[#211E1D] bg-[#FFFCF5] px-[8%] py-[5%] shadow-[12px_12px_0_#211E1D]">
           <span className="absolute -top-[0.82rem] left-[7%] bg-[#211E1D] px-3 py-1 text-[0.55rem] font-bold uppercase tracking-[0.24em] text-[#FFFCF5]">
             {occasionLabel}
           </span>

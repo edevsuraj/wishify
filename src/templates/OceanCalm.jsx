@@ -66,7 +66,10 @@ export default function OceanCalm({ wish }) {
         </svg>
       </div>
 
-      <div data-wish-content className="relative z-10 flex min-h-full flex-col items-center justify-center px-[13%] py-[15%] text-center">
+      <div
+        data-wish-content
+        className="relative z-10 flex min-h-full flex-col items-center justify-start px-[13%] py-[15%] text-center"
+      >
         <span className="flex items-center gap-2 text-[#2F7F7B]">
           <SparkleIcon className="h-3 w-3" />
           <span className="wish-label uppercase tracking-[0.3em]">{occasionLabel}</span>
@@ -94,7 +97,7 @@ export default function OceanCalm({ wish }) {
 
         <h2 className="wish-heading mt-5 font-display italic text-[#285F5B]">{heading}</h2>
 
-        <Message text={message} className="mt-6 max-w-[33ch] text-[#3D605E]" />
+        <Message text={message} className="mt-6 w-full text-[#3D605E]" />
 
         <div className="mt-8 h-px w-12 bg-[#2F7F7B]/40" />
         <SenderLine className="mt-4 font-display italic text-[#2F7F7B]" name={sender} prefix="With the tide," />

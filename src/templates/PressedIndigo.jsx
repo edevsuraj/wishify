@@ -113,7 +113,6 @@ export default function PressedIndigo({ wish }) {
       <div
         data-wish-content
         className="relative z-10 flex min-h-full flex-col items-center justify-center px-[14%] py-[3%] text-center"
-        style={{ justifyContent: 'safe center' }}
       >
         <span className="flex items-center gap-2 text-[#AFC9E0]">
           <SparkleIcon className="h-3 w-3" />
