@@ -69,8 +69,8 @@ export default function ShareResult({ wish, url, onEdit, onCreateAnother }) {
         </p>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div>
+      <div className="mt-8 grid min-w-0 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="min-w-0">
           <label htmlFor="share-url" className="label-tiny">
             Your shareable link
           </label>
@@ -107,28 +107,46 @@ export default function ShareResult({ wish, url, onEdit, onCreateAnother }) {
               rel="noreferrer noopener"
               variant="whatsapp"
               size="md"
-              className="w-full"
+              className="w-full min-w-0 whitespace-normal text-center"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Share on WhatsApp
             </Button>
             {canNativeShare() ? (
-              <Button variant="secondary" onClick={handleShare} className="w-full">
+              <Button
+                variant="secondary"
+                onClick={handleShare}
+                className="w-full min-w-0 whitespace-normal text-center"
+              >
                 <Share2 className="h-4 w-4" aria-hidden="true" />
                 More sharing options
               </Button>
             ) : (
-              <Button variant="secondary" onClick={copyMessage} className="w-full">
+              <Button
+                variant="secondary"
+                onClick={copyMessage}
+                className="w-full min-w-0 whitespace-normal text-center"
+              >
                 <Copy className="h-4 w-4" aria-hidden="true" />
                 Copy message
               </Button>
             )}
-            <Button href={url} target="_blank" rel="noreferrer noopener" variant="secondary" className="w-full">
+            <Button
+              href={url}
+              target="_blank"
+              rel="noreferrer noopener"
+              variant="secondary"
+              className="w-full min-w-0 whitespace-normal text-center"
+            >
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
               See what they’ll see
             </Button>
             {canNativeShare() && (
-              <Button variant="secondary" onClick={copyMessage} className="w-full">
+              <Button
+                variant="secondary"
+                onClick={copyMessage}
+                className="w-full min-w-0 whitespace-normal text-center"
+              >
                 <Copy className="h-4 w-4" aria-hidden="true" />
                 Copy message
               </Button>

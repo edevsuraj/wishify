@@ -42,7 +42,7 @@ export default function QrPanel({ url, wish }) {
   }
 
   return (
-    <div className="rounded-[1.6rem] border border-ink/[0.07] bg-white p-5 shadow-soft">
+    <div className="min-w-0 rounded-[1.6rem] border border-ink/[0.07] bg-white p-4 shadow-soft sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <p className="flex items-center gap-2 text-sm font-semibold text-ink">
           <QrCode className="h-4 w-4 text-coral" aria-hidden="true" />
@@ -73,7 +73,7 @@ export default function QrPanel({ url, wish }) {
       </div>
 
       <div className="mt-3 flex items-start justify-between gap-3">
-        <p className="text-[0.66rem] leading-relaxed text-taupe">
+        <p className="min-w-0 text-[0.66rem] leading-relaxed text-taupe">
           Point a phone camera at the code to open the wish. Longer messages create denser codes.
         </p>
         <button
