@@ -62,8 +62,8 @@ export default function CherryGingham({ wish }) {
         data-wish-content
         className="relative z-10 flex min-h-full flex-col items-center justify-center px-[7%] py-[3%]"
       >
-        <div className="relative flex w-full max-w-[37rem] flex-1 flex-col rotate-[-0.6deg]">
-          <div className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-[1.8rem] border border-[#B23A4B]/20 bg-[#FFFDF8] px-[9%] py-[5%] text-center shadow-[0_24px_60px_-28px_rgba(89,31,43,0.65)]">
+        <div className="relative flex w-full max-w-[37rem] flex-col rotate-[-0.6deg]">
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[1.8rem] border border-[#B23A4B]/20 bg-[#FFFDF8] px-[9%] py-[5%] text-center shadow-[0_24px_60px_-28px_rgba(89,31,43,0.65)]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-[0.6rem] rounded-[1.35rem] border border-dashed border-[#B23A4B]/20"
