@@ -17,8 +17,8 @@ export default function RetroPostcard({ wish }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-dot-grid opacity-[0.12]" />
 
       <div data-wish-content className="relative z-10 flex min-h-full flex-col items-center justify-center px-[7%] py-[10%]">
-        <div className="relative w-full max-w-[36rem] rotate-[0.7deg]">
-          <div className="relative overflow-hidden rounded-[3px] bg-[#FCF4E2] shadow-[0_22px_45px_-20px_rgba(46,58,68,0.65)]">
+        <div className="wish-card-stack relative w-full max-w-[36rem] rotate-[0.7deg]">
+          <div className="wish-card-surface relative overflow-hidden rounded-[3px] bg-[#FCF4E2] shadow-[0_22px_45px_-20px_rgba(46,58,68,0.65)]">
             {/* airmail border */}
             <div
               aria-hidden="true"
@@ -37,7 +37,7 @@ export default function RetroPostcard({ wish }) {
               }}
             />
 
-            <div className="relative px-[10%] py-[13%]">
+            <div className="wish-card-body relative px-[10%] py-[13%]">
               {/* stamp + postmark */}
               <div className="absolute right-[7%] top-[7%] flex items-start gap-2">
                 <div className="relative grid h-14 w-12 place-items-center overflow-hidden rounded-[2px] border border-[#2E4E6B]/25 bg-[#F6E7C8] text-center">

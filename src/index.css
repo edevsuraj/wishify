@@ -150,7 +150,9 @@
   .wish-canvas > [data-wish-content] {
     height: 100%;
     max-height: 100%;
-    padding-block: min(40px, 5svh);
+    /* Leave room for the small "Created by Wishify" link pinned to the
+       bottom of the shared page so it never sits over the card copy. */
+    padding-block: min(40px, 5svh) max(min(40px, 5svh), 3rem);
     overflow: hidden;
   }
 
@@ -189,6 +191,14 @@
     overscroll-behavior: contain;
   }
 
+  /* Site scrollbars are hidden, so long messages get a soft lower fade that
+     disappears only once the reader has reached the final line. */
+  .wish-message[data-message-scroll='start'],
+  .wish-message[data-message-scroll='middle'] {
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent 100%);
+  }
+
   @media (max-height: 850px) {
     .wish-canvas > [data-wish-content] [class~='mt-8'] {
       margin-top: min(2rem, 2.5svh);
@@ -221,7 +231,7 @@
 
   @media (max-height: 500px) {
     .wish-canvas > [data-wish-content] {
-      padding-block: 0.25rem;
+      padding-block: 0.25rem max(0.25rem, 2.5rem);
     }
 
     .wish-canvas > [data-wish-content] [class*='mt-'] {
@@ -248,7 +258,7 @@
 
   @media (max-height: 300px) {
     .wish-canvas > [data-wish-content] {
-      padding-block: 0.125rem;
+      padding-block: 0.125rem max(0.125rem, 2.5rem);
     }
 
     .wish-canvas > [data-wish-content] [class*='mt-'] {
@@ -328,6 +338,56 @@
 [data-template='cherry-gingham'] .wish-canvas > [data-wish-content][data-message-overflow='true'] > div:first-child > div:first-child,
 [data-template='terrazzo-studio'] .wish-canvas > [data-wish-content][data-message-overflow='true'] > div:first-child {
   flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* The editorial layout has a generous fixed block around the middle copy.
+   With a long wish that block needs to yield height to the message so the
+   sign-off stays above the shared-page footer. */
+[data-template='minimal-luxury'] .wish-canvas > [data-wish-content][data-message-overflow='true'] > div:nth-child(2) {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-block: min(2rem, 4svh);
+}
+
+/* Paper, kraft and postcard designs put their copy inside a printed card.
+   When a wish is long that card has to become the flexible layer, otherwise
+   its fixed content height pushes the sign-off below the viewport. */
+.wish-canvas > [data-wish-content][data-message-overflow='true'] .wish-card-stack {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.wish-canvas > [data-wish-content][data-message-overflow='true'] .wish-card-surface {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.wish-canvas > [data-wish-content][data-message-overflow='true'] .wish-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+/* The confetti design frames the message in its own card. Let that card
+   shrink with the copy instead of spilling out of the greeting canvas. */
+.wish-canvas > [data-wish-content][data-message-overflow='true'] .wish-message-card {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.wish-canvas > [data-wish-content][data-message-overflow='true'] .wish-message-card-inner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   min-height: 0;
 }
 

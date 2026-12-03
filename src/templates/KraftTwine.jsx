@@ -17,7 +17,7 @@ export default function KraftTwine({ wish }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-dot-grid opacity-[0.14]" />
 
       <div data-wish-content className="relative z-10 flex min-h-full flex-col items-center justify-center px-[8%] py-[11%]">
-        <div className="relative w-full max-w-[36rem] rotate-[-0.8deg]">
+        <div className="wish-card-stack relative w-full max-w-[36rem] rotate-[-0.8deg]">
           {/* twine */}
           <span
             aria-hidden="true"
@@ -41,7 +41,7 @@ export default function KraftTwine({ wish }) {
             <path d="M60 34v16M56 50l4-8 4 8" />
           </svg>
 
-          <div className="relative overflow-hidden rounded-[4px] bg-[#F7EFDD] shadow-[0_20px_45px_-20px_rgba(58,43,27,0.7)] ring-1 ring-[#3A2B1B]/10">
+          <div className="wish-card-surface relative overflow-hidden rounded-[4px] bg-[#F7EFDD] shadow-[0_20px_45px_-20px_rgba(58,43,27,0.7)] ring-1 ring-[#3A2B1B]/10">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 paper-lines opacity-30" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-[2.5%] border border-[#9C7B4F]/25" />
 
@@ -61,7 +61,7 @@ export default function KraftTwine({ wish }) {
               </div>
             </div>
 
-            <div className="relative px-[11%] py-[12%]">
+            <div className="wish-card-body relative px-[11%] py-[12%]">
               <div className="flex items-center gap-2 text-[#9C7B4F]">
                 <SparkleIcon className="h-3.5 w-3.5" />
                 <span className="wish-label uppercase tracking-[0.26em]">Handmade for</span>

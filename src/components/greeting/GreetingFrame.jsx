@@ -18,19 +18,46 @@ export default function GreetingFrame({ wish, className = '' }) {
     const message = frameRef.current?.querySelector('.wish-message')
     if (!content || !message) return undefined
 
-    const updateMessageLayout = () => {
-      if (message.scrollHeight > message.clientHeight + 1) {
-        content.dataset.messageOverflow = 'true'
-      } else {
-        content.removeAttribute('data-message-overflow')
+    // A long message is not the only thing that can outgrow a shared card.
+    // Handmade and postcard layouts have a printed card inside them, and that
+    // card can overflow the viewport even when the message itself still fits.
+    // Start from the natural layout, then switch on the adaptive treatment if
+    // either the message or the whole content area is too tall.
+    content.removeAttribute('data-message-overflow')
+
+    const updateScrollState = () => {
+      if (message.scrollHeight <= message.clientHeight + 1) {
+        delete message.dataset.messageScroll
+        return
       }
+
+      const atEnd = message.scrollTop + message.clientHeight >= message.scrollHeight - 2
+      message.dataset.messageScroll = atEnd
+        ? 'end'
+        : message.scrollTop > 1
+          ? 'middle'
+          : 'start'
+    }
+
+    const updateMessageLayout = () => {
+      const messageOverflows = message.scrollHeight > message.clientHeight + 1
+      const contentOverflows = content.scrollHeight > content.clientHeight + 1
+      if (messageOverflows || contentOverflows) {
+        content.dataset.messageOverflow = 'true'
+      }
+      updateScrollState()
     }
 
     updateMessageLayout()
+    message.addEventListener('scroll', updateScrollState, { passive: true })
     const observer = new ResizeObserver(updateMessageLayout)
     observer.observe(message)
+    observer.observe(content)
 
-    return () => observer.disconnect()
+    return () => {
+      message.removeEventListener('scroll', updateScrollState)
+      observer.disconnect()
+    }
   }, [wish])
 
   useEffect(() => {
@@ -39,6 +66,9 @@ export default function GreetingFrame({ wish, className = '' }) {
 
     const resetScroll = () => {
       message.scrollTop = 0
+      if (message.dataset.messageScroll) {
+        message.dataset.messageScroll = 'start'
+      }
     }
     const frame = window.requestAnimationFrame(resetScroll)
     resetScroll()

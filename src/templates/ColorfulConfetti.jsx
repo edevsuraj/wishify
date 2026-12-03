@@ -61,13 +61,13 @@ export default function ColorfulConfetti({ wish }) {
           ))}
         </div>
 
-        <div className="relative mt-6 w-full max-w-[33rem]">
+        <div className="wish-message-card relative mt-6 w-full max-w-[33rem]">
           <div
             aria-hidden="true"
             className="absolute inset-0 translate-x-1.5 translate-y-2 rounded-[1.4rem]"
             style={{ backgroundImage: 'linear-gradient(100deg, #D14A66, #E9A23B)' }}
           />
-          <div className="relative rounded-[1.4rem] border border-[#2B2020]/10 bg-white/95 px-[7%] py-[7%] shadow-soft backdrop-blur-sm">
+          <div className="wish-message-card-inner relative rounded-[1.4rem] border border-[#2B2020]/10 bg-white/95 px-[7%] py-[7%] shadow-soft backdrop-blur-sm">
             <Message text={message} className="font-medium leading-[1.7] text-[#4B3939]" />
           </div>
         </div>

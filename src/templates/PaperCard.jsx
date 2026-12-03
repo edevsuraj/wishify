@@ -17,7 +17,7 @@ export default function PaperCard({ wish }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-dot-grid opacity-[0.18]" />
 
       <div data-wish-content className="relative z-10 flex min-h-full flex-col items-center justify-center px-[6%] py-[10%]">
-        <div className="relative w-full max-w-[38rem] rotate-[-1.1deg]">
+        <div className="wish-card-stack relative w-full max-w-[38rem] rotate-[-1.1deg]">
           {/* washi tape */}
           <span
             aria-hidden="true"
@@ -36,11 +36,11 @@ export default function PaperCard({ wish }) {
             }}
           />
 
-          <div className="relative overflow-hidden rounded-[3px] bg-[#FDF8EC] shadow-[0_18px_40px_-18px_rgba(59,46,34,0.6)] ring-1 ring-[#3B2E22]/10">
+          <div className="wish-card-surface relative overflow-hidden rounded-[3px] bg-[#FDF8EC] shadow-[0_18px_40px_-18px_rgba(59,46,34,0.6)] ring-1 ring-[#3B2E22]/10">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 paper-lines opacity-50" />
             <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-[9%] w-px bg-[#D98A8A]/35" />
 
-            <div className="relative px-[12%] py-[12%]">
+            <div className="wish-card-body relative px-[12%] py-[12%]">
               <div className="flex items-start justify-between">
                 <p className="font-script text-[#8C5A3C]" style={{ fontSize: 'clamp(1.5rem,5.5cqw,2.1rem)' }}>
                   Dear {recipient},
