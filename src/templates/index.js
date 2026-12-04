@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { DEFAULT_TEMPLATE_ID } from '../lib/templates.js'
+import { DEFAULT_TEMPLATE_ID } from '../lib/wish-metadata.js'
 
 /**
  * Templates are code-split: a shared link only downloads the one design it

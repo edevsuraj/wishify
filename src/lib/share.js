@@ -1,6 +1,5 @@
-import { OCCASION_IDS } from './occasions.js'
 import { SITE } from './site.js'
-import { DEFAULT_TEMPLATE_ID, TEMPLATE_IDS } from './templates.js'
+import { DEFAULT_TEMPLATE_ID, OCCASION_IDS, TEMPLATE_IDS } from './wish-metadata.js'
 
 /** Hard limits keep links shareable and decoding safe. */
 export const LIMITS = {

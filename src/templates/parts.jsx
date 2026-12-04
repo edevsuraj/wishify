@@ -1,8 +1,8 @@
-import { getOccasion } from '../lib/occasions.js'
+import { getWishOccasion } from '../lib/wish-metadata.js'
 
 /** Normalises wish text for display without ever rendering raw HTML. */
 export function wishCopy(wish = {}) {
-  const occasion = getOccasion(wish.occasion) || {
+  const occasion = getWishOccasion(wish.occasion) || {
     label: 'A Little Wish',
     heading: 'A Little Wish',
     emoji: '💌',

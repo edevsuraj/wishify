@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { AlertTriangle, Heart, MailOpen } from 'lucide-react'
 import usePageMeta from '../lib/usePageMeta.js'
 import { readWishHash } from '../lib/share.js'
-import { getTemplate } from '../lib/templates.js'
+import { getWishTemplate } from '../lib/wish-metadata.js'
 import Button from '../components/ui/Button.jsx'
 import WishStage from '../components/greeting/WishStage.jsx'
 import { preloadTemplate } from '../templates/index.js'
@@ -79,7 +79,7 @@ export default function Wish() {
 
   const result = useMemo(() => readWishHash(hash), [hash])
   const wish = result.ok ? result.wish : null
-  const template = wish ? getTemplate(wish.template) : null
+  const template = wish ? getWishTemplate(wish.template) : null
 
   // Start fetching the selected design's chunk while the cover is still sealed.
   useEffect(() => {

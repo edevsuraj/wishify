@@ -1,5 +1,17 @@
 import { test, expect } from '@playwright/test'
-import { TEMPLATE_IDS } from '../../src/lib/templates.js'
+import { OCCASIONS } from '../../src/lib/occasions.js'
+import {
+  DEFAULT_TEMPLATE_ID,
+  TEMPLATE_IDS,
+  TEMPLATES_BY_ID,
+} from '../../src/lib/templates.js'
+import {
+  DEFAULT_TEMPLATE_ID as WISH_DEFAULT_TEMPLATE_ID,
+  getWishOccasion,
+  getWishTemplate,
+  OCCASION_IDS as WISH_OCCASION_IDS,
+  TEMPLATE_IDS as WISH_TEMPLATE_IDS,
+} from '../../src/lib/wish-metadata.js'
 
 const SHORT_MESSAGE = 'Happy birthday!'
 const MEDIUM_MESSAGE =
@@ -193,6 +205,23 @@ function expectContained(layout, label) {
 test.describe('shared wish catalogue', () => {
   test('has the expected number of designs', () => {
     expect(TEMPLATE_IDS).toHaveLength(20)
+  })
+
+  test('keeps compact share metadata aligned with the full catalogues', () => {
+    expect(WISH_DEFAULT_TEMPLATE_ID).toBe(DEFAULT_TEMPLATE_ID)
+    expect(WISH_TEMPLATE_IDS).toEqual(TEMPLATE_IDS)
+    expect(WISH_OCCASION_IDS).toEqual(OCCASIONS.map(({ id }) => id))
+
+    for (const templateId of TEMPLATE_IDS) {
+      expect(getWishTemplate(templateId)).toEqual({
+        id: templateId,
+        cover: TEMPLATES_BY_ID[templateId].cover,
+      })
+    }
+
+    for (const { id, label, heading, image } of OCCASIONS) {
+      expect(getWishOccasion(id)).toEqual({ label, heading, image })
+    }
   })
 })
 

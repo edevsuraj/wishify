@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Heart } from 'lucide-react'
-import { getTemplate } from '../../lib/templates.js'
-import { getOccasion } from '../../lib/occasions.js'
+import { getWishOccasion, getWishTemplate } from '../../lib/wish-metadata.js'
 import { wishCopy } from '../../templates/parts.jsx'
 
 function Envelope({ accent, occasion }) {
@@ -67,9 +66,9 @@ function Envelope({ accent, occasion }) {
 /** The "opening the surprise" screen, shown before the greeting is revealed. */
 export default function CoverScreen({ wish, onOpen }) {
   const copy = wishCopy(wish)
-  const template = getTemplate(wish.template)
+  const template = getWishTemplate(wish.template)
   const cover = template.cover
-  const occasion = getOccasion(wish.occasion)
+  const occasion = getWishOccasion(wish.occasion)
   const openRef = useRef(null)
 
   useEffect(() => {
